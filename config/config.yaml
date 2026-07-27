@@ -1,0 +1,71 @@
+#----------------------------------------------------------
+# AI Mountain Planner Configuration
+#----------------------------------------------------------
+
+version: 1.0
+
+normalizer:
+  # 正規化方法
+  # distance : 一定距離
+  # load     : 一定負荷
+  method: distance
+
+  # 距離正規化間隔[m]
+  distance_interval: 5.0
+
+  # 負荷正規化間隔
+  load_interval: 20.0
+
+  # 負荷計算係数
+  load:
+    horizontal_weight: 1.0
+    uphill_weight: 8.0
+    downhill_weight: 3.0
+
+  interpolation:
+    position: linear
+    elevation: linear
+    time: linear
+    heart_rate: linear
+    cadence: linear
+
+quality:
+  # 補間品質計算
+  max_interpolation_distance: 30.0
+  max_interpolation_time: 20
+  minimum_quality: 0.6
+
+fatigue:
+  # 心拍設定
+  resting_hr: 45
+  max_hr: 175
+
+feature:
+  slope_window: 20
+  curvature_window: 30
+  smoothing_window: 5
+
+stop:
+  # 停止判定方式
+  # speed : 速度による判定
+  # gps   : GPS変化による判定
+  # auto  : 自動判定
+  method: speed
+  # 速度閾値 [km/h]
+  speed_threshold: 0.4
+   # 停止時間 [sec]
+  stop_time: 60
+
+dataset:
+  mode: walk
+  remove_stop_points: true
+  minimum_speed: 0.3
+
+output:
+  format: csv
+  save_normalized_track: true
+  export_csv: true
+
+debug:
+  enabled: false
+  save_quality_graph: false
